@@ -49,7 +49,15 @@
   "password": {
     "title": "This shop is private",
     "password": "Password",
-    "enter": "Enter"
+    "enter": "Enter",
+    "enter_password": "Enter password",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Mins",
+    "seconds": "Secs",
+    "email": "Email",
+    "newsletter_success": "Thank you for subscribing.",
+    "animated_logo": "QT8 animated logo"
   },
   "search": {
     "title": "Search",
