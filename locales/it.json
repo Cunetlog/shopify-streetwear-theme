@@ -25,7 +25,15 @@
   "password": {
     "title": "Questo negozio è privato",
     "password": "Password",
-    "enter": "Entra"
+    "enter": "Entra",
+    "enter_password": "Inserisci password",
+    "days": "Giorni",
+    "hours": "Ore",
+    "minutes": "Min",
+    "seconds": "Sec",
+    "email": "Email",
+    "newsletter_success": "Grazie per esserti iscritto.",
+    "animated_logo": "Logo animato QT8"
   },
   "search": {
     "title": "Cerca",
