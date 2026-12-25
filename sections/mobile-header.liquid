@@ -28,17 +28,27 @@
     {% endif %}
   </a>
 
-  <a
-    class="mobile-header__cart"
-    href="{{ routes.cart_url }}"
-    aria-label="Cart, {{ cart.item_count }} items"
-    data-cart-open
-  >
-    {{ 'theme.bag' | t }}
-    <span aria-hidden="true"
-      >(<span data-cart-count>{{ cart.item_count }}</span>)</span
+  <div class="mobile-header__actions">
+    <a
+      class="mobile-header__search"
+      href="{{ routes.search_url }}"
+      aria-label="{{ 'theme.search' | t }}"
     >
-  </a>
+      {% render 'icon-search' %}
+    </a>
+
+    <a
+      class="mobile-header__cart"
+      href="{{ routes.cart_url }}"
+      aria-label="Cart, {{ cart.item_count }} items"
+      data-cart-open
+    >
+      {{ 'theme.bag' | t }}
+      <span aria-hidden="true">
+        (<span data-cart-count>{{ cart.item_count }}</span>)
+      </span>
+    </a>
+  </div>
 </header>
 
 {% schema %}

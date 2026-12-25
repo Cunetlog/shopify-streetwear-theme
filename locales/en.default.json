@@ -95,9 +95,10 @@
   },
   "footer": {
     "newsletter": "Newsletter",
-    "newsletter_email": "Email",
+    "newsletter_email": "Enter your email",
     "newsletter_submit": "Subscribe",
-    "newsletter_success": "Thanks for subscribing.",
+    "newsletter_success": "Thank you for subscribing.",
+    "contacts": "Contacts",
     "terms": "Terms and policies"
   },
   "shopify": {
