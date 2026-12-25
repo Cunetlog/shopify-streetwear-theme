@@ -5,20 +5,27 @@
   - product image gallery
   - title and pricing
   - product options / variants
-  - availability
+  - availability and pre-order status
   - quantity
   - add to cart
-  - product description
+  - product information accordions
 
   Variant interaction is handled by assets/theme.js.
 {% endcomment %}
 
 {% assign current_variant = product.selected_or_first_available_variant %}
+{% assign is_preorder = product.metafields.custom.is_preorder.value %}
 
 <section
   class="product-page"
   data-product-section
   data-product-url="{{ product.url }}"
+  data-product-preorder="{% if is_preorder == true %}true{% else %}false{% endif %}"
+  data-label-in-stock="{{ 'theme.in_stock' | t | escape }}"
+  data-label-sold-out="{{ 'theme.sold_out' | t | escape }}"
+  data-label-add-to-cart="{{ 'theme.add_to_cart' | t | escape }}"
+  data-label-preorder="{{ 'theme.product_preorder' | t | escape }}"
+  data-label-unavailable="{{ 'theme.product_unavailable' | t | escape }}"
 >
   <div class="product-page__layout">
     {% comment %}
@@ -123,16 +130,28 @@
             </div>
           {% endunless %}
 
+          {% comment %}
+            Product availability and pre-order status
+          {% endcomment %}
+
           <div
             class="product-page__availability"
             data-product-availability
           >
             {% if current_variant.available %}
-              {{ 'theme.in_stock' | t }}
+              {% if is_preorder == true %}
+                {{ 'theme.product_preorder' | t }}
+              {% else %}
+                {{ 'theme.in_stock' | t }}
+              {% endif %}
             {% else %}
               {{ 'theme.sold_out' | t }}
             {% endif %}
           </div>
+
+          {% comment %}
+            Product quantity
+          {% endcomment %}
 
           <div class="product-page__quantity">
             <label
@@ -153,6 +172,10 @@
             >
           </div>
 
+          {% comment %}
+            Add to cart / pre-order button
+          {% endcomment %}
+
           <button
             class="product-page__add-to-cart"
             type="submit"
@@ -164,7 +187,11 @@
           >
             <span data-add-to-cart-text>
               {% if current_variant.available %}
-                {{ 'theme.add_to_cart' | t }}
+                {% if is_preorder == true %}
+                  {{ 'theme.product_preorder' | t }}
+                {% else %}
+                  {{ 'theme.add_to_cart' | t }}
+                {% endif %}
               {% else %}
                 {{ 'theme.sold_out' | t }}
               {% endif %}
@@ -172,11 +199,11 @@
           </button>
         {% endform %}
 
-        {% if product.description != blank %}
-          <div class="product-page__description rte">
-            {{ product.description }}
-          </div>
-        {% endif %}
+        {% comment %}
+          Product information accordions
+        {% endcomment %}
+
+        {% render 'product-accordion', product: product %}
       </div>
     </div>
   </div>

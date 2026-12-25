@@ -94,7 +94,19 @@
     "add_to_cart": "Add to cart",
     "gallery_previous": "Previous image",
     "gallery_next": "Next image",
-    "gallery_go_to": "Go to image {{ number }}"
+    "gallery_go_to": "Go to image {{ number }}",
+    "product_details": "Details",
+    "product_details_unavailable": "Product details are currently unavailable.",
+    "product_size_chart": "Size Chart",
+    "product_shipping_info": "Shipping Info",
+    "product_shipping_notice": "Shipping costs are calculated at checkout.",
+    "product_shipping_policy": "Shipping policy",
+    "product_contact": "Contact",
+    "product_contact_notice": "For questions about products or orders, please contact us.",
+    "product_contact_link": "Contact information",
+    "product_preorder": "Pre-order",
+    "product_preorder_notice": "This product is available for pre-order. Please contact us for estimated shipping times.",
+    "product_unavailable": "Unavailable"
   },
   "footer": {
     "newsletter": "Newsletter",

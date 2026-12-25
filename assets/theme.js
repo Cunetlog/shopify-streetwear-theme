@@ -20,6 +20,15 @@ function initProductSection(section) {
   const availabilityElement = section.querySelector('[data-product-availability]');
   const addToCartButton = section.querySelector('[data-add-to-cart]');
   const addToCartText = section.querySelector('[data-add-to-cart-text]');
+  const isPreorder = section.dataset.productPreorder === 'true';
+
+  const labels = {
+    inStock: section.dataset.labelInStock || 'IN STOCK',
+    soldOut: section.dataset.labelSoldOut || 'SOLD OUT',
+    addToCart: section.dataset.labelAddToCart || 'ADD TO CART',
+    preorder: section.dataset.labelPreorder || 'PRE-ORDER',
+    unavailable: section.dataset.labelUnavailable || 'UNAVAILABLE'
+  };
 
   if (!productJsonElement || !variantIdInput || !addToCartButton) {
     return;
@@ -48,7 +57,8 @@ function initProductSection(section) {
           variantIdInput,
           availabilityElement,
           addToCartButton,
-          addToCartText
+          addToCartText,
+          labels
         });
 
         return;
@@ -61,7 +71,9 @@ function initProductSection(section) {
         comparePriceElement,
         availabilityElement,
         addToCartButton,
-        addToCartText
+        addToCartText,
+        isPreorder,
+        labels
       });
 
       updateProductUrl(section, variant.id);
@@ -94,7 +106,9 @@ function updateVariantState({
   comparePriceElement,
   availabilityElement,
   addToCartButton,
-  addToCartText
+  addToCartText,
+  isPreorder,
+  labels
 }) {
   variantIdInput.value = variant.id;
 
@@ -108,6 +122,7 @@ function updateVariantState({
       variant.compare_at_price > variant.price;
 
     comparePriceElement.hidden = !hasComparePrice;
+
     comparePriceElement.textContent = hasComparePrice
       ? formatMoney(variant.compare_at_price)
       : '';
@@ -115,16 +130,16 @@ function updateVariantState({
 
   if (availabilityElement) {
     availabilityElement.textContent = variant.available
-      ? 'IN STOCK'
-      : 'SOLD OUT';
+      ? (isPreorder ? labels.preorder : labels.inStock)
+      : labels.soldOut;
   }
 
   addToCartButton.disabled = !variant.available;
 
   if (addToCartText) {
     addToCartText.textContent = variant.available
-      ? 'ADD TO CART'
-      : 'SOLD OUT';
+      ? (isPreorder ? labels.preorder : labels.addToCart)
+      : labels.soldOut;
   }
 }
 
@@ -132,18 +147,19 @@ function updateUnavailableState({
   variantIdInput,
   availabilityElement,
   addToCartButton,
-  addToCartText
+  addToCartText,
+  labels
 }) {
   variantIdInput.value = '';
 
   if (availabilityElement) {
-    availabilityElement.textContent = 'UNAVAILABLE';
+    availabilityElement.textContent = labels.unavailable;
   }
 
   addToCartButton.disabled = true;
 
   if (addToCartText) {
-    addToCartText.textContent = 'UNAVAILABLE';
+    addToCartText.textContent = labels.unavailable;
   }
 }
 
