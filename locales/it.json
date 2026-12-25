@@ -71,9 +71,10 @@
   },
   "footer": {
     "newsletter": "Newsletter",
-    "newsletter_email": "Email",
+    "newsletter_email": "Inserisci la tua email",
     "newsletter_submit": "Iscriviti",
     "newsletter_success": "Grazie per esserti iscritto.",
+    "contacts": "Contatti",
     "terms": "Termini e informative"
   }
 }

@@ -1,14 +1,28 @@
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <details class="site-footer__group site-footer__group--newsletter">
-      <summary class="site-footer__summary">
+    {% for link in settings.footer_legal_menu.links %}
+      {% if link.url contains '/policies/contact-information' %}
+        <div class="site-footer__group site-footer__group--contacts">
+          <a
+            class="site-footer__contact-link"
+            href="{{ link.url }}"
+          >
+            {{ 'footer.contacts' | t }}
+          </a>
+        </div>
+        {% break %}
+      {% endif %}
+    {% endfor %}
+
+    <div class="site-footer__group site-footer__group--newsletter">
+      <h2 class="site-footer__heading">
         {{ 'footer.newsletter' | t }}
-      </summary>
+      </h2>
 
       <div class="site-footer__content">
         {% render 'newsletter-form' %}
       </div>
-    </details>
+    </div>
 
     <details class="site-footer__group site-footer__group--legal">
       <summary class="site-footer__summary">
@@ -22,16 +36,49 @@
         >
           <ul role="list">
             {% for link in settings.footer_legal_menu.links %}
-              <li>
-                <a href="{{ link.url }}">
-                  {{ link.title }}
-                </a>
-              </li>
+              {% unless link.url contains '/policies/contact-information' %}
+                <li>
+                  <a href="{{ link.url }}">
+                    {{ link.title }}
+                  </a>
+                </li>
+              {% endunless %}
             {% endfor %}
           </ul>
         </nav>
       {% endif %}
     </details>
+
+    {% if settings.instagram_url != blank or settings.tiktok_url != blank %}
+      <div
+        class="site-footer__social social-links"
+        aria-label="{{ 'theme.social_links' | t }}"
+      >
+        {% if settings.instagram_url != blank %}
+          <a
+            class="social-links__link"
+            href="{{ settings.instagram_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            {% render 'icon-instagram' %}
+          </a>
+        {% endif %}
+
+        {% if settings.tiktok_url != blank %}
+          <a
+            class="social-links__link"
+            href="{{ settings.tiktok_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TikTok"
+          >
+            {% render 'icon-tiktok' %}
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
   </div>
 </footer>
 
