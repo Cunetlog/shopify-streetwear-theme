@@ -124,6 +124,13 @@
       defer
     ></script>
 
+    {% if request.page_type == 'product' %}
+      <script
+        src="{{ 'product-gallery.js' | asset_url }}"
+        defer
+      ></script>
+    {% endif %}
+
     <script
       src="{{ 'menu.js' | asset_url }}"
       defer

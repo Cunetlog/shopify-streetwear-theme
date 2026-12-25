@@ -1,0 +1,136 @@
+{% comment %}
+  Product image gallery.
+
+  Features:
+  - Horizontal image slider
+  - Native touch scrolling
+  - Previous / next navigation
+  - Slide indicators
+  - Single-image support
+  - Placeholder fallback
+{% endcomment %}
+
+{% assign image_count = product.images.size %}
+
+<div
+  class="product-gallery"
+  data-product-gallery
+>
+  {% if image_count > 0 %}
+    <div
+      class="product-gallery__track"
+      id="ProductGallery-{{ section.id }}"
+      data-gallery-track
+      tabindex="0"
+    >
+      {% for image in product.images %}
+        {% assign image_alt = image.alt | default: product.title %}
+        {% assign image_loading = 'lazy' %}
+
+        {% if forloop.first %}
+          {% assign image_loading = 'eager' %}
+        {% endif %}
+
+        <figure
+          class="product-page__media product-gallery__slide"
+          data-gallery-slide
+        >
+          {{
+            image
+            | image_url: width: 1800
+            | image_tag:
+              class: 'product-page__image',
+              widths: '480, 720, 960, 1200, 1600, 1800',
+              sizes: '(min-width: 1024px) 50vw, 100vw',
+              loading: image_loading,
+              alt: image_alt
+          }}
+        </figure>
+      {% endfor %}
+    </div>
+
+    {% if image_count > 1 %}
+      <div
+        class="product-gallery__navigation"
+        data-gallery-navigation
+        hidden
+      >
+        <button
+          class="product-gallery__arrow product-gallery__arrow--prev"
+          type="button"
+          aria-label="{{ 'theme.gallery_previous' | t }}"
+          aria-controls="ProductGallery-{{ section.id }}"
+          data-gallery-prev
+          disabled
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M15 5L8 12L15 19"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <button
+          class="product-gallery__arrow product-gallery__arrow--next"
+          type="button"
+          aria-label="{{ 'theme.gallery_next' | t }}"
+          aria-controls="ProductGallery-{{ section.id }}"
+          data-gallery-next
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M9 5L16 12L9 19"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <div class="product-gallery__pagination">
+          {% for image in product.images %}
+            <button
+              class="product-gallery__dot{% if forloop.first %} is-active{% endif %}"
+              type="button"
+              aria-label="{{ 'theme.gallery_go_to' | t: number: forloop.index }}"
+              aria-controls="ProductGallery-{{ section.id }}"
+              aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+              data-gallery-dot="{{ forloop.index0 }}"
+            ></button>
+          {% endfor %}
+        </div>
+
+        <div
+          class="product-gallery__counter"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <span data-gallery-current>1</span>
+          /
+          <span>{{ image_count }}</span>
+        </div>
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="product-page__media product-page__media--placeholder">
+      {{ 'product-1' | placeholder_svg_tag: 'product-page__placeholder' }}
+    </div>
+  {% endif %}
+</div>
