@@ -91,7 +91,10 @@
     "increase_quantity": "Increase quantity",
     "in_stock": "In stock",
     "quantity": "Quantity",
-    "add_to_cart": "Add to cart"
+    "add_to_cart": "Add to cart",
+    "gallery_previous": "Previous image",
+    "gallery_next": "Next image",
+    "gallery_go_to": "Go to image {{ number }}"
   },
   "footer": {
     "newsletter": "Newsletter",

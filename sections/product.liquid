@@ -26,28 +26,7 @@
     {% endcomment %}
 
     <div class="product-page__gallery">
-      {% if product.images.size > 0 %}
-        {% for image in product.images %}
-          {% assign image_alt = image.alt | default: product.title %}
-
-          <figure class="product-page__media">
-            {{
-              image
-              | image_url: width: 1800
-              | image_tag:
-                class: 'product-page__image',
-                widths: '480, 720, 960, 1200, 1600, 1800',
-                sizes: '(min-width: 1024px) 50vw, 100vw',
-                loading: 'lazy',
-                alt: image_alt
-            }}
-          </figure>
-        {% endfor %}
-      {% else %}
-        <div class="product-page__media product-page__media--placeholder">
-          {{ 'product-1' | placeholder_svg_tag: 'product-page__placeholder' }}
-        </div>
-      {% endif %}
+      {% render 'product-gallery', product: product, section: section %}
     </div>
 
     {% comment %}

@@ -67,7 +67,10 @@
     "increase_quantity": "Aumenta quantità",
     "in_stock": "Disponibile",
     "quantity": "Quantità",
-    "add_to_cart": "Aggiungi al carrello"
+    "add_to_cart": "Aggiungi al carrello",
+    "gallery_previous": "Immagine precedente",
+    "gallery_next": "Immagine successiva",
+    "gallery_go_to": "Vai all'immagine {{ number }}"
   },
   "footer": {
     "newsletter": "Newsletter",
